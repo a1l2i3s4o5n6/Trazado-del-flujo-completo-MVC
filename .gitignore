@@ -1,0 +1,20 @@
+# Compilado / dependencias
+target/
+*.class
+*.jar
+*.war
+
+# Logs
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# SO
+Thumbs.db
+.DS_Store
+
+# Acceso directo local
+Iniciar-Demo.bat

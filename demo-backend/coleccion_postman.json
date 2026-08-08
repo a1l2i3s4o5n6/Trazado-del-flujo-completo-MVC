@@ -1,0 +1,85 @@
+{
+	"info": {
+		"_postman_id": "3f2b4d6a-8e1c-4f5a-9b7d-2c1e0a9f6d45",
+		"name": "Flujo MVC Spring Boot 3 - demo-backend",
+		"description": "Colección para la práctica de trazado del flujo MVC en Spring Boot 3 (UTEQ). Ejecutar primero el item 1 (Login) para generar el token, luego el 2.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Login (obtener token)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/v1/auth/login",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "v1", "auth", "login"]
+				}
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"var json = pm.response.json();",
+							"pm.collectionVariables.set('accessToken', json.accessToken);",
+							"console.log('Token guardado: ' + json.accessToken);"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "2. GET productos (con token)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{accessToken}}"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/productos",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "v1", "productos"]
+				}
+			}
+		},
+		{
+			"name": "3. GET productos SIN token (espera 403)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/v1/productos",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "v1", "productos"]
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "accessToken",
+			"value": ""
+		}
+	]
+}
